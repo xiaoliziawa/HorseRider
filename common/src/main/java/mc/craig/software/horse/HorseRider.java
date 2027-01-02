@@ -21,14 +21,14 @@ public class HorseRider {
             float kickUpCompensation = 0.20F * ((AbstractHorseAccessor)abstractHorse).getStandAnimO();
             float offset = HorseRider.getOffset();
 
-            float yOffset = (float) (abstractHorse.getY() + abstractHorse.getPassengersRidingOffset() + rider.getMyRidingOffset() - (1.5 * kickUpCompensation));
+            Vec3 riderPosition = abstractHorse.getPassengerRidingPosition(rider);
             Vec3 vec3 = (new Vec3(0.0, 0.0, offset)).yRot(-abstractHorse.yBodyRot * 0.017453292F);
 
             if(kickUpCompensation > 0){
                 vec3 = vec3.relative(abstractHorse.getDirection().getOpposite(), 0.5F);
             }
 
-            moveFunction.accept(rider, abstractHorse.getX() + vec3.x, yOffset, abstractHorse.getZ() + vec3.z);
+            moveFunction.accept(rider, riderPosition.x + vec3.x, riderPosition.y - (1.5 * kickUpCompensation), riderPosition.z + vec3.z);
 
             if (rider instanceof LivingEntity livingEntity) {
                 livingEntity.yBodyRot = abstractHorse.yBodyRot;
