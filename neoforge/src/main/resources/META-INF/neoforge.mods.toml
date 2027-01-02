@@ -13,9 +13,6 @@ Ride Together, Explore More
 logoFile = "assets/riding_partners/icon.png"
 
 [[mixins]]
-config = "riding_partners.mixins.json"
-
-[[mixins]]
 config = "riding_partners-common.mixins.json"
 
 [[dependencies.riding_partners]]

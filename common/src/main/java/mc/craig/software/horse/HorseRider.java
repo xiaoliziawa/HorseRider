@@ -21,7 +21,8 @@ public class HorseRider {
             float kickUpCompensation = 0.20F * ((AbstractHorseAccessor)abstractHorse).getStandAnimO();
             float offset = HorseRider.getOffset();
 
-            Vec3 riderPosition = abstractHorse.getPassengerRidingPosition(rider);
+            Vec3 riderPosition = abstractHorse.getPassengerRidingPosition(rider)
+                    .subtract(rider.getVehicleAttachmentPoint(abstractHorse));
             Vec3 vec3 = (new Vec3(0.0, 0.0, offset)).yRot(-abstractHorse.yBodyRot * 0.017453292F);
 
             if(kickUpCompensation > 0){
